@@ -21,9 +21,44 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gauri Corporation | Market Intelligence & Business Growth Consultancy",
+  title: {
+    default: "Gauri Corporation | Business Growth, Market Demand & Trade Consultancy India",
+    template: "%s | Gauri Corporation",
+  },
   description:
-    "Institutional-grade commodity pricing, state-wise Indian market arbitrage, global import/export intelligence, and multi-AI consensus business growth reports.",
+    "Gauri Corporation is India's premier business growth, market demand analysis, and export strategy consultancy for agriculture, manufacturing, textiles, and industrial enterprises.",
+  keywords: [
+    "Gauri Corporation",
+    "business growth consultancy India",
+    "market demand analysis",
+    "agricultural export consultancy",
+    "manufacturing market strategy",
+    "India trade advisory",
+    "commodity price intelligence",
+    "export import consultancy India",
+  ],
+  authors: [{ name: "Gauri Corporation" }],
+  creator: "Gauri Corporation",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Gauri Corporation",
+    title: "Gauri Corporation | Business Growth & Market Strategy Consultancy",
+    description:
+      "Empowering Indian manufacturers, agro-producers, and exporters with market demand intelligence, domestic state arbitrage, and global export growth strategies.",
+    images: [{ url: "/logo.png", width: 800, height: 600, alt: "Gauri Corporation" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gauri Corporation | Business Growth & Market Strategy Consultancy",
+    description:
+      "Strategic market demand analysis, domestic & export advisory for Indian agriculture and manufacturing.",
+    images: ["/logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",

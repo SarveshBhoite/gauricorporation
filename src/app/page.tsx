@@ -68,8 +68,28 @@ const PORTFOLIO_CASES = [
 ];
 
 export default function CompanyHomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Gauri Corporation",
+    description:
+      "Business growth, market demand analysis, and export strategy consultancy for Indian agriculture, manufacturing, textiles, and industrial enterprises.",
+    areaServed: ["India", "United Arab Emirates", "Southeast Asia", "Europe", "North America"],
+    email: "contact@gauricorp.in",
+    telephone: "+91-98230-00000",
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F5] text-[#141413]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Top Corporate Bar */}
       <div className="bg-[#121417] text-stone-300 text-xs py-2 px-4 sm:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -249,6 +269,22 @@ export default function CompanyHomePage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Sectors Strip */}
+      <section className="bg-white border-b border-[#E6E1D6] py-6 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tabular uppercase tracking-wider text-[#5C5B55]">
+          <span className="font-semibold text-[#141413]">Sectors We Advise:</span>
+          <span>Agriculture &amp; Horticulture</span>
+          <span className="hidden sm:inline text-[#D8D2C5]">•</span>
+          <span>Textiles &amp; Spinning</span>
+          <span className="hidden sm:inline text-[#D8D2C5]">•</span>
+          <span>Industrial Manufacturing</span>
+          <span className="hidden sm:inline text-[#D8D2C5]">•</span>
+          <span>Spices &amp; Food Processing</span>
+          <span className="hidden sm:inline text-[#D8D2C5]">•</span>
+          <span>Global Export Houses</span>
         </div>
       </section>
 
