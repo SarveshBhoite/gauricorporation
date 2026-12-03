@@ -113,7 +113,7 @@ export default function CompanyHomePage() {
 
       {/* Header / Navbar */}
       <header className="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-b border-[#E6E1D6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center">
             <Image
               src="/logo.png"
@@ -176,7 +176,7 @@ export default function CompanyHomePage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-[#E6E1D6] bg-[radial-gradient(#D8D2C5_1px,transparent_1px)] [background-size:24px_24px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-6 bg-[#FAF9F5]/85 backdrop-blur-sm p-2 sm:p-4 rounded-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6E1D6] text-xs font-semibold uppercase tracking-wider text-[#146C2E] shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#146C2E] animate-pulse" />
