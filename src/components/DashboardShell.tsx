@@ -53,6 +53,7 @@ export default function DashboardShell({
               alt="Gauri Corporation"
               width={140}
               height={46}
+              unoptimized
               className="h-11 w-auto object-contain mx-auto"
               priority
             />
