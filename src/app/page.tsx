@@ -175,21 +175,23 @@ export default function CompanyHomePage() {
       </header>
 
       {/* Hero Section */}
-      <section className="border-b border-[#E6E1D6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6E1D6] text-xs font-semibold uppercase tracking-wider text-[#146C2E]">
-              <Building2 className="w-3.5 h-3.5" />
+      <section className="relative overflow-hidden border-b border-[#E6E1D6] bg-[radial-gradient(#D8D2C5_1px,transparent_1px)] [background-size:24px_24px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6 bg-[#FAF9F5]/85 backdrop-blur-sm p-2 sm:p-4 rounded-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6E1D6] text-xs font-semibold uppercase tracking-wider text-[#146C2E] shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#146C2E] animate-pulse" />
               Trusted Business &amp; Trade Advisory
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#141413]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.06] tracking-tight text-[#141413]">
               Empowering{" "}
-              <span className="text-[#B81D1D]">Indian Enterprises</span> to
-              Scale Across Domestic &amp; Global Markets.
+              <span className="text-[#B81D1D] underline decoration-[#D98A00]/60 decoration-2 underline-offset-8">
+                Indian Enterprises
+              </span>{" "}
+              to Scale Across Domestic &amp; Global Markets.
             </h1>
 
-            <p className="text-lg text-[#4A4944] leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-[#4A4944] leading-relaxed max-w-2xl">
               Gauri Corporation is a specialized business growth and market
               strategy consultancy partnering with manufacturers, agricultural
               producers, and exporters to unlock higher margins, stronger
@@ -213,61 +215,95 @@ export default function CompanyHomePage() {
             </div>
           </div>
 
-          {/* Right: Company Credentials Card */}
+          {/* Right: Animated Architectural Growth Pillars */}
           <div className="lg:col-span-5">
-            <div className="bg-[#121417] text-white rounded-2xl p-7 shadow-xl border border-white/10 space-y-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="relative bg-[#121417] text-white rounded-3xl p-7 sm:p-8 shadow-2xl border border-white/10 overflow-hidden">
+              {/* Subtle Orbital Arc */}
+              <div className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full border border-[#D98A00]/20" />
+              <div className="pointer-events-none absolute -left-12 -bottom-12 w-56 h-56 rounded-full border border-[#146C2E]/25" />
+
+              <div className="relative flex items-center justify-between pb-5 border-b border-white/10">
                 <div>
                   <p className="text-[11px] font-mono-tabular uppercase tracking-widest text-[#D98A00]">
                     Gauri Corporation
                   </p>
-                  <h2 className="font-display text-xl font-semibold mt-1">
-                    Advisory Impact
+                  <h2 className="font-display text-xl font-semibold mt-0.5">
+                    3-Pillar Growth Architecture
                   </h2>
                 </div>
                 <Award className="w-6 h-6 text-[#D98A00]" />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                  <p className="font-mono-tabular text-2xl font-bold text-[#4ADE80]">
+              {/* Animated Rising Bars Visual */}
+              <div className="relative mt-7 mb-6 flex items-end justify-center gap-4 h-44 px-2">
+                <div className="flex-1 flex flex-col items-center gap-2 animate-float-slow">
+                  <span className="font-mono-tabular text-xs font-bold text-[#F87171]">
                     120+
-                  </p>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Businesses Advised
-                  </p>
+                  </span>
+                  <div className="w-full h-24 rounded-t-xl bg-gradient-to-t from-[#991515] to-[#DC2626] shadow-lg flex items-end p-3">
+                    <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-white/90">
+                      Clients
+                    </span>
+                  </div>
                 </div>
-                <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                  <p className="font-mono-tabular text-2xl font-bold text-[#D98A00]">
+
+                <div
+                  className="flex-1 flex flex-col items-center gap-2 animate-float-slow"
+                  style={{ animationDelay: "0.8s" }}
+                >
+                  <span className="font-mono-tabular text-xs font-bold text-[#FBBF24]">
                     28+
-                  </p>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Indian States Covered
-                  </p>
+                  </span>
+                  <div className="w-full h-32 rounded-t-xl bg-gradient-to-t from-[#B46E00] to-[#F59E0B] shadow-lg flex items-end p-3">
+                    <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-white/95">
+                      States
+                    </span>
+                  </div>
                 </div>
-                <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                  <p className="font-mono-tabular text-2xl font-bold text-white">
-                    18+
-                  </p>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Export Corridors
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
-                  <p className="font-mono-tabular text-2xl font-bold text-[#F87171]">
-                    24–38%
-                  </p>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Avg. Margin Uplift
-                  </p>
+
+                <div
+                  className="flex-1 flex flex-col items-center gap-2 animate-float-slow"
+                  style={{ animationDelay: "1.6s" }}
+                >
+                  <span className="font-mono-tabular text-xs font-bold text-[#4ADE80]">
+                    +38%
+                  </span>
+                  <div className="w-full h-40 rounded-t-xl bg-gradient-to-t from-[#115825] to-[#16A34A] shadow-lg flex items-end p-3">
+                    <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-white/95">
+                      Margin
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <p className="text-xs text-stone-400 leading-relaxed pt-2 border-t border-white/10">
+              <p className="relative text-xs text-stone-400 leading-relaxed pt-4 border-t border-white/10">
                 Serving Agriculture, Horticulture, Textiles, FMCG, and
-                Industrial Manufacturing across India.
+                Industrial Manufacturing across 18+ global export corridors.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Continuous Trade Corridor Marquee */}
+        <div className="border-t border-[#E6E1D6] bg-white/90 py-3 overflow-hidden">
+          <div className="animate-marquee gap-8 text-xs font-mono-tabular text-[#4A4944]">
+            {[
+              "NASHIK → KERALA · AGRO ARBITRAGE",
+              "SURAT → BANGLADESH · TEXTILE EXPORTS",
+              "ERODE → GERMANY · SPICE COMPLIANCE",
+              "AHMEDABAD → UAE · INDUSTRIAL SUPPLY",
+              "PUNE → NORTH AMERICA · ENGINEERING",
+              "NASHIK → KERALA · AGRO ARBITRAGE",
+              "SURAT → BANGLADESH · TEXTILE EXPORTS",
+              "ERODE → GERMANY · SPICE COMPLIANCE",
+              "AHMEDABAD → UAE · INDUSTRIAL SUPPLY",
+              "PUNE → NORTH AMERICA · ENGINEERING",
+            ].map((corridor, idx) => (
+              <span key={`${corridor}-${idx}`} className="inline-flex items-center gap-3 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B81D1D]" />
+                {corridor}
+              </span>
+            ))}
           </div>
         </div>
       </section>
