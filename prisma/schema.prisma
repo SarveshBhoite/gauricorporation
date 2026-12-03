@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Sector {
+  AGRICULTURE
+  MANUFACTURING
+  TEXTILES
+  CHEMICALS
+  FMCG
+  METALS_ENGINEERING
+  OTHER
+}
+
+enum DataSourceMode {
+  API
+  AI_CONSENSUS
+  HYBRID
+}
+
+enum ReportStatus {
+  DRAFT
+  GENERATING
+  COMPLETED
+  FAILED
+}
+
+model Client {
+  id              String                  @id @default(cuid())
+  companyName     String
+  contactPerson   String
+  email           String?
+  phone           String?
+  sector          Sector                  @default(AGRICULTURE)
+  locationState   String?
+  locationCity    String?
+  primaryProducts String[]
+  annualRevenue   String?
+  targetMarkets   String[]
+  logoUrl         String?
+  notes           String?
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+
+  questionnaires  QuestionnaireResponse[]
+  reports         GrowthReport[]
+}
+
+model ProductAnalysis {
+  id                  String         @id @default(cuid())
+  productName         String
+  hsCode              String?
+  category            String
+  unit                String         @default("INR / Quintal")
+  dataSourceMode      DataSourceMode @default(HYBRID)
+  domesticAvgPrice    Float
+  domesticMinPrice    Float
+  domesticMaxPrice    Float
+  exportAvgPriceUsd   Float
+  importAvgPriceUsd   Float
+  demandIndex         Int
+  yoyGrowthPct        Float
+  statePricesJson     Json
+  countryTradeJson    Json
+  arbitrageSummary    String?
+  providerMetadata    Json?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  reports             GrowthReport[]
+}
+
+model QuestionnaireTemplate {
+  id          String                  @id @default(cuid())
+  title       String
+  sector      Sector                  @default(AGRICULTURE)
+  description String?
+  questions   Json
+  isDefault   Boolean                 @default(false)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+
+  responses   QuestionnaireResponse[]
+}
+
+model QuestionnaireResponse {
+  id          String                @id @default(cuid())
+  clientId    String
+  templateId  String
+  answers     Json
+  submittedBy String                @default("Consultant")
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  client      Client                @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  template    QuestionnaireTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  reports     GrowthReport[]
+}
+
+model GrowthReport {
+  id                    String                 @id @default(cuid())
+  title                 String
+  clientId              String
+  productAnalysisId     String?
+  questionnaireId       String?
+  status                ReportStatus           @default(COMPLETED)
+  modelsUsed            String[]
+  openaiOutput          Json?
+  geminiOutput          Json?
+  claudeOutput          Json?
+  consensusReport       Json
+  confidenceScore       Int                    @default(85)
+  attachmentUrls        String[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+
+  client                Client                 @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  productAnalysis       ProductAnalysis?       @relation(fields: [productAnalysisId], references: [id], onDelete: SetNull)
+  questionnaireResponse QuestionnaireResponse? @relation(fields: [questionnaireId], references: [id], onDelete: SetNull)
+}
